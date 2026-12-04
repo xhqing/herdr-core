@@ -199,3 +199,11 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+---
+
+Copyright (c) 2026 xhqing and contributors (xhqing/herdr-core fork)
+
+This repository is a fork of herdrdev/herdr-core. The upstream code remains
+under the Apache License, Version 2.0 above; modifications and additions by
+this fork are by xhqing and contributors under the same Apache-2.0 terms.
