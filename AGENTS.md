@@ -80,3 +80,23 @@ last tag; `just release-prepare` refuses without it. One line per change, in
 user words (what a person notices, not code), with the issue or PR number and
 `thanks @name` for contributors. Leave out internal changes and fixes for bugs
 that never shipped.
+
+## Team handover (xhqing agent team, 2026-12-04)
+
+Atlas (dev-agent) maintains `herdr-core` as a subproject of the xhqing agent
+team as of 2026-12-04. The upstream rules above stay authoritative for the
+runtime and for releases; this section only records team session ownership.
+
+- **Owner**: Atlas (dev-agent). Upstream maintainer Can (`ogulcancelik`) and
+  the contribution rules above are unchanged.
+- **Session roles**: the main worktree on the main branch (`master` here) is
+  **subLeader** — it handles this repo only (fast-forward local `master`,
+  create/remove task worktrees, dispatch Workers, merge this repo's PRs,
+  release this repo). Any other branch worktree is a **Worker** — it works
+  only in that worktree, reports to the Leader when done, and never touches
+  local `master`, worktree creation/removal, PR merging or releases.
+- **Rule index**: team session hard constraints live in
+  `.pi/APPEND_SYSTEM.md` (loaded by subLeader / Worker sessions at startup).
+  Upstream development, testing and release conventions stay in `AGENTS.md`,
+  `CONTRIBUTING.md` and `CHANGELOG.md`. These files are repository-local;
+  no symlinks to other repos and no cross-repo paths in `settings.json`.

@@ -1,5 +1,10 @@
 # herdr-core changelog
 
+## [Unreleased]
+
+### New
+- Team handover notes: Atlas (dev-agent) maintains this repository as an xhqing-team subproject; session roles and team hard constraints are documented in `AGENTS.md` and `.pi/APPEND_SYSTEM.md`.
+
 ## [0.1.23] - 2026-12-01
 
 ### New
