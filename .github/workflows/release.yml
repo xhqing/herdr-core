@@ -22,6 +22,7 @@ concurrency:
 env:
   RUST_TOOLCHAIN: 1.95.0
   IS_TAG: ${{ github.ref_type == 'tag' }}
+  HAS_APPLE_CERT: ${{ secrets.APPLE_CERTIFICATE_P12 != '' && secrets.APPLE_CERTIFICATE_PASSWORD != '' }}
 
 jobs:
   build:
@@ -69,6 +70,25 @@ jobs:
       - name: Assemble macOS bundle
         if: runner.os == 'macOS'
         run: sh scripts/mac-bundle target/${{ matrix.target }}/release/herdr-core 'target/${{ matrix.target }}/release/Herdr Core.app'
+      # Optional signing: kept for maintainers who configure their own Apple
+      # certificate. With no certificate the steps skip and builds stay unsigned.
+      - name: Sign macOS bundle and standalone executable
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'true'
+        env:
+          APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 || '' }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD || '' }}
+        run: |
+          scripts/mac-sign 'target/${{ matrix.target }}/release/Herdr Core.app'
+          scripts/mac-sign 'target/${{ matrix.target }}/release/herdr-core'
+      - name: Notarize macOS bundle and standalone executable
+        if: runner.os == 'macOS' && env.HAS_APPLE_CERT == 'true'
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          bash scripts/mac-notarize 'target/${{ matrix.target }}/release/Herdr Core.app'
+          bash scripts/mac-notarize 'target/${{ matrix.target }}/release/herdr-core'
       - name: Pack
         if: runner.os != 'Windows'
         run: |
