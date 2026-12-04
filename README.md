@@ -1,5 +1,11 @@
 # herdr-core (`hc`)
 
+[简体中文](README_cn.md)
+
+![License-Apache_2.0-blue](https://img.shields.io/badge/License-Apache_2.0-blue)
+![Version-0.1.23-blue](https://img.shields.io/badge/Version-0.1.23-blue)
+![Type-Library-9CF](https://img.shields.io/badge/Type-Library-9CF)
+
 `hc` runs programs and coding agents in terminals that stay alive after you leave.
 Agents can start other agents, send them work, and hear back; you can attach to any terminal and take over.
 
@@ -189,5 +195,10 @@ just check
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contributor setup and checks.
 
-License: [Apache-2.0](LICENSE). `hc --licenses` prints the included third-party licenses.
-After a dependency change, regenerate them with `just notices`.
+## License & Attribution
+
+Copyright (c) 2026 xhqing and contributors.
+
+Licensed under [Apache-2.0](LICENSE) (the upstream license, retained in this fork). `hc --licenses` prints the included third-party licenses; after a dependency change, regenerate them with `just notices`.
+
+When reusing this work, keep the upstream copyright notice and this attribution, and cite the source: [xhqing/herdr-core](https://github.com/xhqing/herdr-core). This repository is a fork of [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core); upstream code keeps its original license and authorship.
