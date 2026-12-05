@@ -1,12 +1,15 @@
 # herdr-core changelog
 
-## [Unreleased]
+## [0.1.24] - 2026-12-05
 
 ### New
 - Team handover notes: Atlas (dev-agent) maintains this repository as an xhqing-team subproject; session roles and team hard constraints are documented in `AGENTS.md` and `.pi/APPEND_SYSTEM.md`.
 - Adapted the release workflow to this fork: builds attach artifacts to the GitHub Release for the tag, with no upstream Apple certificate, Azure signing, R2 bucket or maintainer-account gate. Manual runs only build.
-- Added team-standard files: `VERSION` (0.1.23, matching `crates/herdr-core/Cargo.toml`), `README_cn.md`, `CONTRIBUTING_cn.md`, bilingual License/Version/Type badges, attribution sections, and `tmp/` in `.gitignore`.
+- Added team-standard files: `VERSION` (matching `crates/herdr-core/Cargo.toml`), `README_cn.md`, `CONTRIBUTING_cn.md`, bilingual License/Version/Type badges, attribution sections, and `tmp/` in `.gitignore`.
 - Kept the upstream Apache-2.0 license and copyright, appended the fork's `xhqing and contributors` copyright line, and documented fork attribution in both READMEs and CONTRIBUTING files.
+
+### Fixed
+- **`hc attach` no longer turns a viewer's split terminal reply into keystrokes.** A partial color, cell-size or DA reply is held until DA1 arrives or a 2 s cap, so a slow viewer can no longer cancel a running agent turn with a stray ESC. (#434)
 
 ## [0.1.23] - 2026-12-01
 

@@ -3,7 +3,7 @@
 [English](README.md)
 
 ![License-Apache_2.0-blue](https://img.shields.io/badge/License-Apache_2.0-blue)
-![Version-0.1.23-blue](https://img.shields.io/badge/Version-0.1.23-blue)
+![Version-0.1.24-blue](https://img.shields.io/badge/Version-0.1.24-blue)
 ![Type-Library-9CF](https://img.shields.io/badge/Type-Library-9CF)
 
 `hc` 运行程序与编码 agent 的终端，你离开后终端依然存活。agent 可以启动其它 agent、派活、收回结果；你可以接入任意终端接管。
