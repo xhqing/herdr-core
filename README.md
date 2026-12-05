@@ -3,7 +3,7 @@
 [简体中文](README_cn.md)
 
 ![License-Apache_2.0-blue](https://img.shields.io/badge/License-Apache_2.0-blue)
-![Version-0.1.23-blue](https://img.shields.io/badge/Version-0.1.23-blue)
+![Version-0.1.24-blue](https://img.shields.io/badge/Version-0.1.24-blue)
 ![Type-Library-9CF](https://img.shields.io/badge/Type-Library-9CF)
 
 `hc` runs programs and coding agents in terminals that stay alive after you leave.
